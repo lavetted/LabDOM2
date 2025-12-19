@@ -99,8 +99,12 @@ topMenuEl.addEventListener("click", function (event) {
   } else {
     subMenuEl.style.top = "0";
   }
+
+  // Update main content to change the about text
+  mainEl.innerHTML = `<h1>${event.target.textContent}</h1>`;
 });
 
+// Add event listener to subMenuEl
 subMenuEl.addEventListener("click", function (event) {
   event.preventDefault();
 
@@ -113,7 +117,4 @@ subMenuEl.addEventListener("click", function (event) {
 
   // Remove active class from top menu links
   topMenuLinks.forEach((link) => link.classList.remove("active"));
-
-  // Update main content
-  mainEl.innerHTML = `<h1>${event.target.textContent}</h1>`;
 });
